@@ -115,6 +115,7 @@
   The game sends a small amount of data to run its online features: the <strong>leaderboards</strong>
   (the player name you choose and your scores), anonymous <strong>play stats</strong> that help us
   balance the game (you can turn these off), any <strong>feedback</strong> you choose to write to us,
+  any <strong>chat messages</strong> you send in the ONLINE lobby,
   <strong>Google Play</strong> services on Android, <strong>Epic Games</strong> services in the Epic Games Store
   version on PC, and &mdash; only when you choose ONLINE &mdash;
   <strong>Epic Online Services</strong>, which connects you to a friend over the internet.</p>
@@ -273,7 +274,7 @@ leaderboard tops. These downloads send nothing about you beyond the connection i
   <li>your email address, except in the free MERC DROP DEMO, which asks for it to send you MERC DROP news
       (section 2.6);</li>
   <li>your precise or GPS location;</li>
-  <li>your contacts, photos, files, messages, calendar or call history;</li>
+  <li>your contacts, photos, files, calendar or call history, or the messages in your other apps;</li>
   <li>your camera or microphone;</li>
   <li>advertising IDs, except in the free MERC DROP DEMO on Android, whose ads (Google AdMob) read
       it (section 2.6). MERC DROP and MERC DROP EARLY ACCESS have no ads and no advertising, attribution
@@ -285,7 +286,7 @@ describes.</p>
 <h2>4. Who handles the data for us</h2>
 <ul>
   <li><strong>Google</strong>: Firebase Authentication, Cloud Firestore and Firebase App Check
-      store and protect the leaderboards, play stats and feedback copies; Google Play services
+      store and protect the leaderboards, play stats, feedback copies and ONLINE lobby chat; Google Play services
       run the licence check, Play Games and updates.
       <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a> ·
       <a href="https://firebase.google.com/support/privacy" rel="noopener" target="_blank">Firebase privacy</a>.</li>
@@ -327,6 +328,15 @@ Services (EOS), a service of Epic Games, to connect you to a friend over the int
 <p>Epic receives your IP address and these anonymous IDs to run the service and keep it secure,
 under the <a href="https://www.epicgames.com/site/privacypolicy" rel="noopener" target="_blank">Epic
 Games Privacy Policy</a>. Only play ONLINE with people you know and trust.</p>
+<p><strong>Lobby chat.</strong> The ONLINE screen has a chat that every player who opens it can read. When you
+send a message, the game stores it in Google Firebase with your player name, your anonymous account ID, the
+time, the game version, and the country code and time zone set on your device. A word filter hides bad words,
+you can mute other players, and you can take back a message you sent, which wipes its text. Messages are kept
+for about a day: when players open the lobby, the game deletes the ones older than that. To stop flooding, we
+also keep the time of your last message and how often the chat has muted you for sending too many. Nothing goes
+into the chat unless you send it. Please don't write personal details there.</p>
+<p><strong>Chat with the player you are connected to</strong> (from version 0.0.272). These messages travel over
+the same connection as the game, from one device to the other. We don't receive or store them.</p>
 
 <h2>6. What the game saves on your device</h2>
 <p>The game keeps your settings, control bindings, touch layout, profiles (player names, gold,
@@ -402,7 +412,7 @@ We have no access to it.</p>
 <h2>8. Security</h2>
 <p>Every request is sent over an encrypted connection (HTTPS). The database only lets your install
 write its own records. Play stats and feedback can be read by the developer only, while leaderboard
-names and scores are public by design.</p>
+names and scores are public by design, and every player in the ONLINE lobby can read its chat.</p>
 
 <h2>9. How long we keep data, and your choices</h2>
 <ul>
@@ -417,6 +427,8 @@ names and scores are public by design.</p>
   <li><strong>ONLINE:</strong> nothing is sent unless you open ONLINE; rooms disappear when the host
       leaves. Uninstalling the game, or clearing its data, removes the device identifier, and your
       next ONLINE game starts with a new anonymous ID. To have your EOS player ID removed, email us.</li>
+  <li><strong>ONLINE lobby chat:</strong> messages are deleted after about a day. You can take back your own
+      message in the chat, or write to us to have it removed.</li>
   <li><strong>Email address (free demo):</strong> kept until you unsubscribe or ask us to delete it. Use the
       unsubscribe link in any of our emails, or write to us from that address, and we will remove it.</li>
   <li><strong>Ads (free demo on Android):</strong> change your consent with AD PRIVACY in Settings; reset or
@@ -442,8 +454,11 @@ If you believe a child has sent us personal information, contact us and we will 
     <tr><td>Name (the player name on the leaderboards)</td><td>App functionality</td><td>No</td></tr>
     <tr><td>User IDs (anonymous account IDs)</td><td>App functionality, Analytics, Fraud prevention</td><td>No</td></tr>
     <tr><td>App interactions (scores, play stats, run traces)</td><td>App functionality, Analytics</td><td>Play stats: yes. Leaderboard scores: no</td></tr>
+    <tr><td>Other actions (gameplay: play stats, Google Play Games achievements and saved progress)</td><td>App functionality, Analytics</td><td>Declared as required. You can turn off play stats and Google Play Games in Settings</td></tr>
+    <tr><td>Other in-app messages (ONLINE lobby chat; not in the demo)</td><td>App functionality</td><td>Yes (only when you send one)</td></tr>
     <tr><td>Other user-generated content (feedback text)</td><td>Developer communications</td><td>Yes</td></tr>
     <tr><td>Other app performance data (frame rate)</td><td>Analytics</td><td>Yes (SHARE PLAY STATS)</td></tr>
+    <tr><td>Diagnostics (sent by the Google Play Games library)</td><td>Analytics</td><td>No</td></tr>
     <tr><td>Device or other IDs (the anonymous EOS device and player IDs)</td><td>App functionality</td><td>Yes (only when you play ONLINE)</td></tr>
   </tbody>
 </table>
