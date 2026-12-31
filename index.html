@@ -115,7 +115,8 @@
   The game sends a small amount of data to run its online features: the <strong>leaderboards</strong>
   (the player name you choose and your scores), anonymous <strong>play stats</strong> that help us
   balance the game (you can turn these off), any <strong>feedback</strong> you choose to write to us,
-  any <strong>chat messages</strong> you send in the ONLINE lobby,
+  any <strong>chat messages</strong> you send in the ONLINE lobby, whether you are <strong>online</strong> now
+  (you can turn this off), your <strong>gold and outfits</strong>, the saves of devices you link,
   <strong>Google Play</strong> services on Android, <strong>Epic Games</strong> services in the Epic Games Store
   version on PC, and &mdash; only when you choose ONLINE &mdash;
   <strong>Epic Online Services</strong>, which connects you to a friend over the internet.</p>
@@ -153,7 +154,7 @@ use a player name that doesn't identify you, or write to us and we will remove y
 <p>To see where the game is too hard or too easy, which bugs players hit and which devices
 and controllers to support, the game sends anonymous play statistics. They use a
 <strong>separate</strong> anonymous account ID for your install and carry <strong>no player name</strong>.
-You can turn them off at any time in <strong>Settings &gt; GAMEPLAY &gt; SHARE PLAY STATS</strong>.
+You can turn them off at any time in <strong>Settings &gt; ONLINE &gt; SHARE PLAY STATS</strong>.
 Turning the switch off stops recording and deletes any stats not yet sent.</p>
 <p>The play stats contain:</p>
 <ul>
@@ -196,7 +197,7 @@ Nothing is sent unless you write it and press SEND.</p>
       check under its own terms. We receive only a pass or fail token.</li>
   <li><strong>Google Play Games (optional):</strong> if you sign in, Google Play Games stores your
       achievements and, if CLOUD SAVE is on, a copy of your saved progress in your Google account.
-      You can turn both off in Settings &gt; GAMEPLAY. The game shows your Play Games name in
+      You can turn both off in Settings &gt; ONLINE. The game shows your Play Games name in
       Settings; it stays on your device. We do not receive your Google account details.</li>
   <li><strong>Updates:</strong> Google Play tells the game when a newer version is available, so
       it can offer you the update.</li>
@@ -224,7 +225,8 @@ We do not receive your Epic account email address, password, payment details or 
 
 <h3>2.6 The free MERC DROP DEMO: your email address, and its ads (Android only)</h3>
 <p>The free demo holds the first stages of the campaign. It has no leaderboards, no CO-OP or ONLINE play
-and no licence check, so sections 2.1, 2.5 and 5, and the licence check part of section 2.4, do not apply to it.
+and no licence check, so sections 2.1, 2.5, 2.8, 2.9, 2.10 and 5, and the licence check part of section 2.4, do
+not apply to it.
 On Android it can use Google Play Games as section 2.4 describes: signing in is optional, and the demo's
 achievements and saved progress there are kept apart from the full game's. Its play
 stats (section 2.2) and feedback (section 2.3) work as in the full game and are kept apart from the full
@@ -268,6 +270,28 @@ store IP addresses with your records and do not use them to find your location.<
 <p>On the title screen the game also downloads short news posts that we publish and the current
 leaderboard tops. These downloads send nothing about you beyond the connection itself.</p>
 
+<h3>2.8 Gold, outfits and weapon looks</h3>
+<p>To stop edited saves, our server keeps the gold, outfits and weapon looks of each profile. The game stores them
+in Google Firebase under that profile's anonymous account ID, with the total gold earned and spent, the last item
+bought or given, and the time. It does this by itself, from the menus, and there is no switch for it. Gold is
+earned by playing: no real money and no payment details are involved.</p>
+
+<h3>2.9 Linked devices (only if you use LINK DEVICES)</h3>
+<p>When you link two devices, the game keeps one shared save for them in Google Firebase, so you can stop on one
+and continue on the other. It holds your profiles (player names, gold, outfits, achievements, best results), the
+runs you can continue and the game's anonymous account IDs, with the game version and the type of each device (PC,
+phone, tablet or TV). Devices find each other with a code that works for 10 minutes, or directly on the same Wi-Fi.
+Only your linked devices and we can read this save. If you never link a device, nothing is sent.</p>
+
+<h3>2.10 Friend codes (only if you use them)</h3>
+<p>You can invite a friend with a code, and both of you get a reward. When you open the invite card, the game
+registers your code in Google Firebase with your anonymous account ID, the time that account was made and a
+<strong>scrambled device ID</strong>. When you join with a friend's code, by typing it or through their link, the
+game sends the code, your player name, your anonymous account ID and your scrambled device ID, and your friend can
+see your player name. The scrambled device ID is a one-way code made from your phone's Android ID (on a PC, from
+the system's own machine ID). It stays the same after you reinstall the game. We use it only to give one reward per
+device and to stop cheating. The original ID never leaves your device.</p>
+
 <h2>3. What the game does not collect</h2>
 <ul>
   <li>your real name, phone number or postal address;</li>
@@ -286,7 +310,8 @@ describes.</p>
 <h2>4. Who handles the data for us</h2>
 <ul>
   <li><strong>Google</strong>: Firebase Authentication, Cloud Firestore and Firebase App Check
-      store and protect the leaderboards, play stats, feedback copies and ONLINE lobby chat; Google Play services
+      store and protect the leaderboards, play stats, feedback copies, the ONLINE lobby (who is online, invites
+      and chat), gold and outfits, linked saves and friend codes; Google Play services
       run the licence check, Play Games and updates.
       <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a> ·
       <a href="https://firebase.google.com/support/privacy" rel="noopener" target="_blank">Firebase privacy</a>.</li>
@@ -328,6 +353,19 @@ Services (EOS), a service of Epic Games, to connect you to a friend over the int
 <p>Epic receives your IP address and these anonymous IDs to run the service and keep it secure,
 under the <a href="https://www.epicgames.com/site/privacypolicy" rel="noopener" target="_blank">Epic
 Games Privacy Policy</a>. Only play ONLINE with people you know and trust.</p>
+<p><strong>Who is online (SHOW ME ONLINE, on by default).</strong> While the game is open, it tells our lobby about
+once a minute that you are there, even if you have not opened ONLINE. It sends your player name, your anonymous
+account ID, the game version, whether you are in the menus, in a room or playing (and which mode or stage), whether
+you accept invites, the country code and time zone set on your device, and the code of a public room if you host
+one. Players in the ONLINE lobby can see your name and what you are playing. The country and time zone are used to
+estimate how good a connection between two players would be. To stop this, turn off <strong>Settings &gt; ONLINE
+&gt; SHOW ME ONLINE</strong>: the game then removes your entry. It also removes it when you close the game. If it
+can't, other players stop seeing you within about three minutes, and the last entry stays stored until the game
+replaces or removes it.</p>
+<p><strong>Invites.</strong> When you invite a player, the game stores the invite in Google Firebase until they take
+it or dismiss it. It holds your player name, your anonymous account ID, the room's code (and its password, if it has
+one), the mode, the game version, and your country code and time zone. You can refuse all invites with
+<strong>Settings &gt; ONLINE &gt; ALLOW INVITES</strong>.</p>
 <p><strong>Lobby chat.</strong> The ONLINE screen has a chat that every player who opens it can read. When you
 send a message, the game stores it in Google Firebase with your player name, your anonymous account ID, the
 time, the game version, and the country code and time zone set on your device. A word filter hides bad words,
@@ -412,7 +450,8 @@ We have no access to it.</p>
 <h2>8. Security</h2>
 <p>Every request is sent over an encrypted connection (HTTPS). The database only lets your install
 write its own records. Play stats and feedback can be read by the developer only, while leaderboard
-names and scores are public by design, and every player in the ONLINE lobby can read its chat.</p>
+names and scores are public by design, and every player in the ONLINE lobby can read its chat and see who is online. Your gold, outfits and linked saves
+can be read only by your own game and by us.</p>
 
 <h2>9. How long we keep data, and your choices</h2>
 <ul>
@@ -422,13 +461,15 @@ names and scores are public by design, and every player in the ONLINE lobby can 
       deleted. Play stats carry no name, so we cannot tell which records are yours. Turn off SHARE
       PLAY STATS to stop them; uninstalling or clearing the game's data gives your next install a
       new anonymous ID.</li>
-  <li><strong>Google Play Games:</strong> sign out or turn it off in Settings &gt; GAMEPLAY; your
+  <li><strong>Google Play Games:</strong> sign out or turn it off in Settings &gt; ONLINE; your
       Play Games data is managed in your Google account.</li>
-  <li><strong>ONLINE:</strong> nothing is sent unless you open ONLINE; rooms disappear when the host
-      leaves. Uninstalling the game, or clearing its data, removes the device identifier, and your
+  <li><strong>ONLINE:</strong> with SHOW ME ONLINE turned off, nothing is sent for ONLINE play unless you open
+      ONLINE. Rooms disappear when the host leaves, and invites when they are taken or dismissed. Uninstalling the game, or clearing its data, removes the device identifier, and your
       next ONLINE game starts with a new anonymous ID. To have your EOS player ID removed, email us.</li>
   <li><strong>ONLINE lobby chat:</strong> messages are deleted after about a day. You can take back your own
       message in the chat, or write to us to have it removed.</li>
+  <li><strong>Gold, outfits, linked saves and friend codes:</strong> kept while the game's online services run, so
+      your progress and rewards are not lost. Write to us to have them deleted.</li>
   <li><strong>Email address (free demo):</strong> kept until you unsubscribe or ask us to delete it. Use the
       unsubscribe link in any of our emails, or write to us from that address, and we will remove it.</li>
   <li><strong>Ads (free demo on Android):</strong> change your consent with AD PRIVACY in Settings; reset or
@@ -450,16 +491,16 @@ If you believe a child has sent us personal information, contact us and we will 
     <tr><th>Data</th><th>Why</th><th>Optional?</th></tr>
   </thead>
   <tbody>
-    <tr><td>Approximate location (the region setting's country code)</td><td>Analytics</td><td>Yes (SHARE PLAY STATS)</td></tr>
-    <tr><td>Name (the player name on the leaderboards)</td><td>App functionality</td><td>No</td></tr>
+    <tr><td>Approximate location (the country code and time zone set on the device)</td><td>Analytics, App functionality</td><td>Yes (SHARE PLAY STATS, SHOW ME ONLINE)</td></tr>
+    <tr><td>Name (the player name on the leaderboards, in the ONLINE lobby, in linked saves and with friend codes)</td><td>App functionality</td><td>No</td></tr>
     <tr><td>User IDs (anonymous account IDs)</td><td>App functionality, Analytics, Fraud prevention</td><td>No</td></tr>
     <tr><td>App interactions (scores, play stats, run traces)</td><td>App functionality, Analytics</td><td>Play stats: yes. Leaderboard scores: no</td></tr>
-    <tr><td>Other actions (gameplay: play stats, Google Play Games achievements and saved progress)</td><td>App functionality, Analytics</td><td>Declared as required. You can turn off play stats and Google Play Games in Settings</td></tr>
+    <tr><td>Other actions (gameplay: play stats, Google Play Games achievements, saved progress, gold and outfits)</td><td>App functionality, Analytics</td><td>Declared as required. You can turn off play stats and Google Play Games in Settings</td></tr>
     <tr><td>Other in-app messages (ONLINE lobby chat; not in the demo)</td><td>App functionality</td><td>Yes (only when you send one)</td></tr>
     <tr><td>Other user-generated content (feedback text)</td><td>Developer communications</td><td>Yes</td></tr>
     <tr><td>Other app performance data (frame rate)</td><td>Analytics</td><td>Yes (SHARE PLAY STATS)</td></tr>
     <tr><td>Diagnostics (sent by the Google Play Games library)</td><td>Analytics</td><td>No</td></tr>
-    <tr><td>Device or other IDs (the anonymous EOS device and player IDs)</td><td>App functionality</td><td>Yes (only when you play ONLINE)</td></tr>
+    <tr><td>Device or other IDs (the anonymous EOS device and player IDs; the scrambled device ID of friend codes)</td><td>App functionality, Fraud prevention</td><td>Yes (only when you play ONLINE or use friend codes)</td></tr>
   </tbody>
 </table>
 </div>
